@@ -201,7 +201,7 @@ def main():
     }
     
     # Selection Inputs
-    selected_name = st.sidebar.selectbox("Subject (Class Condition)", list(class_map.keys()), index=11)
+    selected_name = st.sidebar.selectbox("Subject (Class Condition)", list(class_map.keys()), index=11, help="Select an ImageNet class to generate.")
     class_id = class_map[selected_name]
     
     st.sidebar.markdown("---")
@@ -237,7 +237,7 @@ def main():
         st.markdown("</div>", unsafe_allow_html=True)
         
         # Generation Trigger
-        generate_btn = st.button("✨ Generate Masterpiece")
+        generate_btn = st.button("✨ Generate Masterpiece", help="Start the diffusion process to generate the image.")
 
     # -----------------------------------------------------------------------
     # INFERENCE EXECUTION
@@ -277,7 +277,8 @@ def main():
                     label="📥 Download Artwork",
                     data=byte_im,
                     file_name=f"{selected_name.lower().replace(' ', '_')}.png",
-                    mime="image/png"
+                    mime="image/png",
+                    help="Save the generated image to your local device."
                 )
                 st.markdown("</div>", unsafe_allow_html=True)
                 st.balloons()
